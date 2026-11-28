@@ -6,11 +6,14 @@
 /** Boutique en ligne SumUp (mobilier, décoration, cadeaux). */
 export const SHOP_URL = "https://la-casa-de-anna.sumupstore.com";
 
-/** Bandeau « Vente de Noël » — affiché tant que la date courante est antérieure à SALE_END. */
-// \u2060 (word joiner) et \u00a0 (espace insécable) : ni la date ni l'horaire ne se coupent en fin de ligne
-export const SALE_BANNER_TEXT =
-  "Vente de Noël · Sélection cadeaux & décoration — Samedi 28 novembre, 10h\u2060–\u206018h · Showroom, 20 chemin du Maltondu, Bluffy";
-export const SALE_BANNER_LINK = "Voir la boutique"; // la flèche animée est ajoutée par le bouton
-export const SALE_BANNER_TEXT_MOBILE = "Vente de Noël · Sam.\u00a028\u00a0nov., 10h\u2060–\u206018h · Showroom Bluffy";
-export const SALE_BANNER_LINK_MOBILE = "Boutique";
-export const SALE_END = "2026-11-28T18:00:00+01:00";
+/**
+ * Bandeau en haut du site — lancement de la boutique en ligne.
+ * BANNER_END : date de fin (ISO, ex. "2027-01-31T23:59:00+01:00") ou null = affiché sans limite.
+ * Changer BANNER_ID quand le message change : un visiteur qui avait fermé l'ancien bandeau voit le nouveau.
+ */
+export const BANNER_ID = "boutique-lancement";
+export const BANNER_TEXT = "Nouveau · Notre boutique en ligne est ouverte — décoration & idées cadeaux";
+export const BANNER_LINK = "Découvrir la boutique"; // la flèche animée est ajoutée par le bouton
+export const BANNER_TEXT_MOBILE = "Nouveau · Notre boutique en ligne est ouverte";
+export const BANNER_LINK_MOBILE = "Boutique";
+export const BANNER_END: string | null = null;

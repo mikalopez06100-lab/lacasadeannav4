@@ -2,20 +2,21 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  SALE_BANNER_LINK,
-  SALE_BANNER_LINK_MOBILE,
-  SALE_BANNER_TEXT,
-  SALE_BANNER_TEXT_MOBILE,
-  SALE_END,
+  BANNER_END,
+  BANNER_ID,
+  BANNER_LINK,
+  BANNER_LINK_MOBILE,
+  BANNER_TEXT,
+  BANNER_TEXT_MOBILE,
   SHOP_URL,
 } from "@/lib/config";
 
-const DISMISS_KEY = "sale-banner-dismissed";
+const DISMISS_KEY = `banner-dismissed:${BANNER_ID}`;
 
 /**
- * Bandeau temporaire (vente de Noël). Calcul de la date côté client uniquement :
- * le HTML statique mis en cache ne contient jamais le bandeau, il apparaît après
- * hydratation tant que SALE_END n'est pas passé, puis disparaît seul.
+ * Bandeau promotionnel en haut du site (actuellement : lancement de la boutique).
+ * Affiché après hydratation, et seulement avant BANNER_END s'il y en a une
+ * (calcul côté client : le HTML statique mis en cache ne le fige jamais).
  * Il est fixe en haut ; sa hauteur est publiée dans --sale-banner-h pour que le
  * header fixe se place juste dessous (le hero n'est pas décalé).
  */
@@ -24,7 +25,7 @@ export function SaleBanner() {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const remaining = new Date(SALE_END).getTime() - Date.now();
+    const remaining = BANNER_END ? new Date(BANNER_END).getTime() - Date.now() : Infinity;
     let dismissed = false;
     try {
       dismissed = window.sessionStorage.getItem(DISMISS_KEY) === "1";
@@ -33,6 +34,7 @@ export function SaleBanner() {
     }
     if (remaining <= 0 || dismissed) return;
     setVisible(true);
+    if (!Number.isFinite(remaining)) return;
     // page laissée ouverte : disparition à l'heure de fin (setTimeout plafonné à ~24,8 j)
     const timer = window.setTimeout(() => setVisible(false), Math.min(remaining, 2_147_000_000));
     return () => window.clearTimeout(timer);
@@ -70,7 +72,7 @@ export function SaleBanner() {
     <div
       ref={ref}
       role="region"
-      aria-label="Vente de Noël"
+      aria-label="Boutique en ligne"
       className="sale-banner fixed inset-x-0 top-0 z-50 overflow-hidden text-cream"
     >
       <div className="relative flex items-center py-2 pl-4 pr-11 text-[11.5px] leading-snug md:text-[13px] lg:justify-center lg:px-12">
@@ -79,12 +81,12 @@ export function SaleBanner() {
             <span className="sale-star mr-1.5" aria-hidden="true">
               ✦
             </span>
-            <span className="lg:hidden">{SALE_BANNER_TEXT_MOBILE}</span>
-            <span className="hidden lg:inline">{SALE_BANNER_TEXT}</span>
+            <span className="lg:hidden">{BANNER_TEXT_MOBILE}</span>
+            <span className="hidden lg:inline">{BANNER_TEXT}</span>
           </span>
           <a href={SHOP_URL} target="_blank" rel="noopener noreferrer" className="sale-cta shrink-0">
-            <span className="lg:hidden">{SALE_BANNER_LINK_MOBILE}</span>
-            <span className="hidden lg:inline">{SALE_BANNER_LINK}</span>
+            <span className="lg:hidden">{BANNER_LINK_MOBILE}</span>
+            <span className="hidden lg:inline">{BANNER_LINK}</span>
             <span className="sale-arrow" aria-hidden="true">
               →
             </span>
